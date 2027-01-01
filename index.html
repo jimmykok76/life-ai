@@ -1,0 +1,273 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <meta name="theme-color" content="#101827" />
+  <meta name="description" content="A simple personal assistant for notes, ideas and tasks." />
+  <link rel="manifest" href="./manifest.webmanifest" />
+  <link rel="stylesheet" href="./styles.css" />
+  <title>LIFE AI</title>
+</head>
+<body>
+  <a class="skip-link" href="#main-content" data-i18n="skipToContent">Skip to content</a>
+  <div class="app-shell">
+    <header class="topbar">
+      <a class="brand" href="#home" aria-label="LIFE AI home"><span class="brand-mark">L</span><span>LIFE AI</span></a>
+      <nav class="primary-nav" aria-label="Primary navigation">
+        <a href="#home" data-section-link="home" data-i18n="navHome">Home</a>
+        <a href="#capture" data-section-link="capture" data-i18n="navCapture">Capture</a>
+        <a href="#notes" data-section-link="notes" data-i18n="navNotes">Notes</a>
+        <a href="#tasks" data-section-link="tasks" data-i18n="navTasks">Tasks</a>
+        <a href="#followups" data-section-link="followups" data-i18n="navFollowUps">Follow-ups</a>
+        <a href="#reminders" data-section-link="reminders" data-i18n="navReminders">Reminders</a>
+        <a href="#search" data-section-link="search" data-i18n="navSearch">Search</a>
+      </nav>
+      <div class="topbar-actions">
+        <button id="language-toggle" class="icon-button" type="button" aria-label="Switch language">中</button>
+      </div>
+    </header>
+
+    <main id="main-content" class="main-content">
+      <span id="home" class="home-anchor" aria-hidden="true"></span>
+      <section class="welcome-panel" aria-labelledby="welcome-title">
+        <p class="eyebrow" data-i18n="eyebrow">YOUR PERSONAL SPACE</p>
+        <h1 id="welcome-title" data-i18n="welcome">Make space for what matters.</h1>
+        <p class="welcome-copy" data-i18n="welcomeCopy">Capture a thought, keep a promise, and know what comes next.</p>
+      </section>
+
+      <section class="resume-panel" aria-labelledby="resume-title">
+        <div class="section-heading">
+          <div>
+            <p class="eyebrow" data-i18n="resumeEyebrow">PICK UP WHERE YOU LEFT OFF</p>
+            <h2 id="resume-title" data-i18n="resumeTitle">Resume where you left off</h2>
+          </div>
+          <span id="resume-updated" class="muted-count" data-i18n="resumeNeverUpdated">Not saved yet</span>
+        </div>
+        <form id="resume-form" class="task-form">
+          <label class="field-label" for="resume-note" data-i18n="resumeNoteLabel">Last time / context</label>
+          <textarea id="resume-note" rows="3" maxlength="3000" data-i18n-placeholder="resumeNotePlaceholder" placeholder="What were you working on? What should you remember?"></textarea>
+          <label class="field-label" for="resume-next-action" data-i18n="resumeNextActionLabel">Next action</label>
+          <input id="resume-next-action" class="task-input" type="text" maxlength="500" data-i18n-placeholder="resumeNextActionPlaceholder" placeholder="What is the next concrete step?" />
+          <div class="capture-footer">
+            <span id="resume-feedback" class="capture-hint" role="status" aria-live="polite"></span>
+            <div class="capture-actions">
+              <button id="clear-resume" class="secondary-button" type="button" data-i18n="clearResume" hidden>Clear</button>
+              <button id="save-resume" class="primary-button" type="submit" data-i18n="saveResume">Save resume note</button>
+            </div>
+          </div>
+        </form>
+      </section>
+
+      <section id="capture" class="quick-capture" aria-labelledby="capture-title">
+        <div class="section-heading">
+          <div>
+            <p class="eyebrow" data-i18n="quickCapture">QUICK CAPTURE</p>
+            <h2 id="capture-title" data-i18n="startWithThought">Start with a thought</h2>
+          </div>
+        </div>
+        <label class="sr-only" for="capture-kind" data-i18n="entryTypeLabel">Entry type</label>
+        <select id="capture-kind" class="entry-type-select" aria-label="Entry type">
+          <option value="note" data-i18n="kindNote">Note</option>
+          <option value="idea" data-i18n="kindIdea">Idea</option>
+        </select>
+        <label class="sr-only" for="capture-input" data-i18n="captureLabel">Write a note or idea</label>
+        <textarea id="capture-input" rows="3" maxlength="5000" data-i18n-placeholder="capturePlaceholder" placeholder="What's on your mind?"></textarea>
+        <div class="capture-footer">
+          <span class="capture-hint" data-i18n="captureHint">Unclear thoughts stay safely as drafts.</span>
+          <div class="capture-actions">
+            <button id="cancel-edit" class="secondary-button" type="button" data-i18n="cancel" hidden>Cancel</button>
+            <button id="save-note" class="primary-button" type="button" data-i18n="saveNote">Save note</button>
+          </div>
+        </div>
+        <p id="capture-feedback" class="feedback" role="status" aria-live="polite"></p>
+      </section>
+
+      <section id="search" class="search-panel" aria-labelledby="search-title">
+        <div class="section-heading">
+          <div>
+            <p class="eyebrow" data-i18n="searchEyebrow">FIND WHAT YOU SAVED</p>
+            <h2 id="search-title" data-i18n="searchTitle">Search your space</h2>
+          </div>
+          <span id="search-count" class="muted-count" aria-live="polite"></span>
+        </div>
+        <label class="sr-only" for="global-search" data-i18n="searchLabel">Search notes, ideas, tasks and follow-ups</label>
+        <input id="global-search" class="task-input search-input" type="search" maxlength="120" autocomplete="off" data-i18n-placeholder="searchPlaceholder" placeholder="Search notes, ideas, tasks and follow-ups..." />
+        <p id="search-hint" class="capture-hint search-hint" data-i18n="searchHint">Search stays on this device.</p>
+        <div id="search-results" class="notes-list" aria-live="polite" aria-relevant="additions text">
+          <div class="empty-state" data-i18n="searchEmptyPrompt">Type a keyword to search your saved items.</div>
+        </div>
+      </section>
+
+      <section id="data-tools" class="search-panel" aria-labelledby="data-tools-title">
+        <div class="section-heading">
+          <div>
+            <p class="eyebrow" data-i18n="backupEyebrow">YOUR DATA, IN YOUR HANDS</p>
+            <h2 id="data-tools-title" data-i18n="backupTitle">Backup and recovery</h2>
+          </div>
+        </div>
+        <p class="task-details" data-i18n="backupDescription">Export a complete JSON backup or import one. Import adds missing records and never overwrites existing records.</p>
+        <div class="backup-actions">
+          <button id="export-backup" class="primary-button" type="button" data-i18n="exportBackup">Export JSON backup</button>
+          <button id="export-markdown" class="secondary-button" type="button" data-i18n="exportMarkdown">Export Markdown</button>
+          <label class="secondary-button backup-file-label" for="import-backup" data-i18n="importBackup">Import JSON backup</label>
+          <input id="import-backup" class="sr-only" type="file" accept="application/json,.json" />
+        </div>
+        <p id="backup-feedback" class="feedback" role="status" aria-live="polite"></p>
+      </section>
+
+      <section class="overview-grid" aria-label="Workspace overview">
+        <article class="overview-card">
+          <span class="card-kicker" data-i18n="today">TODAY</span>
+          <strong id="today-count">0</strong>
+          <span data-i18n="todayDescription">Things to focus on</span>
+        </article>
+        <article class="overview-card">
+          <span class="card-kicker" data-i18n="upcoming">UPCOMING</span>
+          <strong id="upcoming-count">0</strong>
+          <span data-i18n="upcomingDescription">Coming up next</span>
+        </article>
+        <article class="overview-card">
+          <span class="card-kicker" data-i18n="waiting">WAITING</span>
+          <strong id="waiting-count">0</strong>
+          <span data-i18n="waitingDescription">Follow-ups to remember</span>
+        </article>
+      </section>
+
+      <section id="reminders" class="search-panel reminder-panel" aria-labelledby="reminders-title">
+        <div class="section-heading">
+          <div>
+            <p class="eyebrow" data-i18n="remindersEyebrow">DATES TO KEEP IN VIEW</p>
+            <h2 id="reminders-title" data-i18n="remindersTitle">Reminders</h2>
+          </div>
+          <span id="reminder-count" class="muted-count" aria-live="polite">0</span>
+        </div>
+        <p class="task-details" data-i18n="remindersDescription">Dated open tasks and follow-ups appear here. This in-app view does not send background notifications.</p>
+        <div class="backup-actions reminder-actions">
+          <button id="export-calendar" class="primary-button" type="button" data-i18n="exportCalendar">Export dated items to Calendar (.ics)</button>
+        </div>
+        <p id="reminder-feedback" class="feedback" role="status" aria-live="polite"></p>
+        <div class="entry-filters reminder-filters" role="group" aria-label="Reminder views">
+          <button type="button" class="filter-button" data-reminder-view="all" aria-pressed="true" data-i18n="filterAllTasks">All</button>
+          <button type="button" class="filter-button" data-reminder-view="overdue" aria-pressed="false" data-i18n="reminderOverdue">Overdue</button>
+          <button type="button" class="filter-button" data-reminder-view="today" aria-pressed="false" data-i18n="filterToday">Today</button>
+          <button type="button" class="filter-button" data-reminder-view="upcoming" aria-pressed="false" data-i18n="filterUpcoming">Upcoming</button>
+        </div>
+        <div id="reminders-list" class="notes-list" aria-live="polite">
+          <div class="empty-state" data-i18n="remindersEmpty">No dated reminders.</div>
+        </div>
+      </section>
+
+      <section id="notes" class="recent-section" aria-labelledby="recent-title">
+        <div class="section-heading">
+          <div>
+            <p class="eyebrow" data-i18n="recentActivity">YOUR SPACE</p>
+            <h2 id="recent-title" data-i18n="recentNotes">Recent notes</h2>
+          </div>
+          <span id="note-count" class="muted-count">0</span>
+        </div>
+        <div class="entry-filters" role="group" aria-label="Filter entries">
+          <button type="button" class="filter-button" data-kind-filter="all" aria-pressed="true" data-i18n="filterAll">All</button>
+          <button type="button" class="filter-button" data-kind-filter="note" aria-pressed="false" data-i18n="filterNotes">Notes</button>
+          <button type="button" class="filter-button" data-kind-filter="idea" aria-pressed="false" data-i18n="filterIdeas">Ideas</button>
+        </div>
+        <div id="notes-list" class="notes-list">
+          <div class="empty-state" data-i18n="emptyNotes">Your saved thoughts will appear here.</div>
+        </div>
+      </section>
+
+      <section id="tasks" class="recent-section task-section" aria-labelledby="tasks-title">
+        <div class="section-heading">
+          <div>
+            <p class="eyebrow" data-i18n="taskWorkspace">YOUR COMMITMENTS</p>
+            <h2 id="tasks-title" data-i18n="manageTasks">Manage tasks</h2>
+          </div>
+          <span id="task-count" class="muted-count">0</span>
+        </div>
+        <form id="task-form" class="task-form">
+          <label class="sr-only" for="task-title" data-i18n="taskTitleLabel">Task title</label>
+          <input id="task-title" class="task-input" type="text" maxlength="160" required data-i18n-placeholder="taskTitlePlaceholder" placeholder="What needs to be done?" />
+          <div class="task-form-row">
+            <label class="field-label" for="task-due-date" data-i18n="taskDueDateLabel">Due date (optional)</label>
+            <input id="task-due-date" class="task-input" type="date" />
+          </div>
+          <div class="task-form-row">
+            <label class="field-label" for="task-status" data-i18n="taskStatusLabel">Status</label>
+            <select id="task-status" class="task-input">
+              <option value="open" data-i18n="statusOpen">Open</option>
+              <option value="waiting" data-i18n="statusWaiting">Waiting</option>
+              <option value="deferred" data-i18n="statusDeferred">Deferred</option>
+            </select>
+          </div>
+          <div id="waiting-for-row" class="task-form-row" hidden>
+            <label class="field-label" for="task-waiting-for" data-i18n="waitingForLabel">Waiting for</label>
+            <input id="task-waiting-for" class="task-input" type="text" maxlength="120" data-i18n-placeholder="waitingForPlaceholder" placeholder="Person or organization" />
+          </div>
+          <label class="sr-only" for="task-details" data-i18n="taskDetailsLabel">Task details (optional)</label>
+          <textarea id="task-details" rows="2" maxlength="2000" data-i18n-placeholder="taskDetailsPlaceholder" placeholder="Add a detail (optional)"></textarea>
+          <div class="capture-footer">
+            <span id="task-feedback" class="capture-hint" role="status" aria-live="polite"></span>
+            <div class="capture-actions">
+              <button id="cancel-task-edit" class="secondary-button" type="button" data-i18n="cancel" hidden>Cancel</button>
+              <button id="save-task" class="primary-button" type="submit" data-i18n="addTask">Add task</button>
+            </div>
+          </div>
+        </form>
+        <div class="entry-filters task-filters" role="group" aria-label="Task views">
+          <button type="button" class="filter-button" data-task-view="all" aria-pressed="true" data-i18n="filterAllTasks">All</button>
+          <button type="button" class="filter-button" data-task-view="today" aria-pressed="false" data-i18n="filterToday">Today</button>
+          <button type="button" class="filter-button" data-task-view="upcoming" aria-pressed="false" data-i18n="filterUpcoming">Upcoming</button>
+          <button type="button" class="filter-button" data-task-view="waiting" aria-pressed="false" data-i18n="filterWaiting">Waiting</button>
+        </div>
+        <div id="tasks-list" class="notes-list">
+          <div class="empty-state" data-i18n="emptyTasks">Your tasks will appear here.</div>
+        </div>
+      </section>
+
+      <section id="followups" class="recent-section task-section" aria-labelledby="followups-title">
+        <div class="section-heading">
+          <div>
+            <p class="eyebrow" data-i18n="followUpEyebrow">KEEP THE LOOP CLOSED</p>
+            <h2 id="followups-title" data-i18n="manageFollowUps">Follow-ups</h2>
+          </div>
+          <span id="followup-count" class="muted-count">0</span>
+        </div>
+        <form id="followup-form" class="task-form">
+          <label class="sr-only" for="followup-title" data-i18n="followUpTitleLabel">What needs following up?</label>
+          <input id="followup-title" class="task-input" type="text" maxlength="160" required data-i18n-placeholder="followUpTitlePlaceholder" placeholder="What do you need to follow up on?" />
+          <div class="task-form-row">
+            <label class="field-label" for="followup-person" data-i18n="followUpPersonLabel">Person or organization (optional)</label>
+            <input id="followup-person" class="task-input" type="text" maxlength="120" data-i18n-placeholder="followUpPersonPlaceholder" placeholder="Who is involved?" />
+          </div>
+          <div class="task-form-row">
+            <label class="field-label" for="followup-due-date" data-i18n="followUpDueDateLabel">Follow-up date (optional)</label>
+            <input id="followup-due-date" class="task-input" type="date" />
+          </div>
+          <div class="task-form-row">
+            <label class="field-label" for="followup-task" data-i18n="followUpLinkedTaskLabel">Related task (optional)</label>
+            <select id="followup-task" class="task-input"><option value="" data-i18n="followUpNoLinkedTask">No linked task</option></select>
+          </div>
+          <label class="sr-only" for="followup-details" data-i18n="followUpDetailsLabel">Details (optional)</label>
+          <textarea id="followup-details" rows="2" maxlength="1500" data-i18n-placeholder="followUpDetailsPlaceholder" placeholder="Add context (optional)"></textarea>
+          <div class="capture-footer">
+            <span id="followup-feedback" class="capture-hint" role="status" aria-live="polite"></span>
+            <div class="capture-actions">
+              <button id="cancel-followup-edit" class="secondary-button" type="button" data-i18n="cancel" hidden>Cancel</button>
+              <button id="save-followup" class="primary-button" type="submit" data-i18n="addFollowUp">Add follow-up</button>
+            </div>
+          </div>
+        </form>
+        <div class="entry-filters task-filters" role="group" aria-label="Follow-up views">
+          <button type="button" class="filter-button" data-followup-view="all" aria-pressed="true" data-i18n="filterAllTasks">All</button>
+          <button type="button" class="filter-button" data-followup-view="open" aria-pressed="false" data-i18n="filterOpenFollowUps">Open</button>
+          <button type="button" class="filter-button" data-followup-view="completed" aria-pressed="false" data-i18n="filterCompletedFollowUps">Completed</button>
+        </div>
+        <div id="followups-list" class="notes-list"><div class="empty-state" data-i18n="emptyFollowUps">Your follow-ups will appear here.</div></div>
+      </section>
+    </main>
+
+    <footer class="app-footer"><span>PRIVATE BY DESIGN</span><span>•</span><span>YOUR LIFE, IN ORDER</span></footer>
+  </div>
+  <script type="module" src="./src/main.js"></script>
+</body>
+</html>
