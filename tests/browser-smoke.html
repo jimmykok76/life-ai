@@ -1,0 +1,42 @@
+<!doctype html>
+<html lang="en">
+<head><meta charset="utf-8"><title>LIFE AI browser smoke test</title></head>
+<body>
+  <pre id="results">RUNNING</pre>
+  <script type="module">
+    import { getNotes, saveNote, deleteNote, getTasks, saveTask, deleteTask } from '../src/storage.js';
+    const output = document.querySelector('#results');
+    const checks = [];
+    const check = (name, condition) => {
+      if (!condition) throw new Error(`FAIL: ${name}`);
+      checks.push(`PASS: ${name}`);
+    };
+    try {
+      const marker = `browser-smoke-${Date.now()}`;
+      const now = Date.now();
+      await saveNote({ id: marker, text: 'LIFE AI browser persistence test', createdAt: now, updatedAt: now, kind: 'note' });
+      const notes = await getNotes();
+      check('IndexedDB write and read round trip', notes.some((note) => note.id === marker && note.text === 'LIFE AI browser persistence test'));
+      check('notes are returned newest first', notes.every((note, index) => index === 0 || notes[index - 1].updatedAt >= note.updatedAt));
+      await saveNote({ id: marker, text: 'Updated smoke test note', createdAt: now, updatedAt: now + 1, kind: 'note' });
+      const updated = await getNotes();
+      check('saving an existing id updates rather than duplicates', updated.filter((note) => note.id === marker).length === 1 && updated.find((note) => note.id === marker).text === 'Updated smoke test note');
+      await deleteNote(marker);
+      check('delete removes the saved entry', !(await getNotes()).some((note) => note.id === marker));
+      const taskId = `${marker}-task`;
+      await saveTask({ id: taskId, title: 'Browser smoke task', details: '', status: 'open', createdAt: now, updatedAt: now });
+      check('task store writes and reads a task', (await getTasks()).some((task) => task.id === taskId && task.title === 'Browser smoke task'));
+      await saveTask({ id: taskId, title: 'Updated browser smoke task', details: 'edited', status: 'completed', createdAt: now, updatedAt: now + 2 });
+      const updatedTask = (await getTasks()).find((task) => task.id === taskId);
+      check('task update preserves one record and changes status', updatedTask?.title === 'Updated browser smoke task' && updatedTask.status === 'completed');
+      await deleteTask(taskId);
+      check('task delete removes the task', !(await getTasks()).some((task) => task.id === taskId));
+      output.textContent = `${checks.join('\n')}\n\n${checks.length} browser checks passed.`;
+      document.documentElement.dataset.testStatus = 'passed';
+    } catch (error) {
+      output.textContent = `${checks.join('\n')}\nFAIL: ${error.stack || error}`;
+      document.documentElement.dataset.testStatus = 'failed';
+    }
+  </script>
+</body>
+</html>
